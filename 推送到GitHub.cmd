@@ -1,48 +1,53 @@
 @echo off
 chcp 936 >nul
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo.
 echo  ============================================
-echo    推送到 GitHub
+echo    推送到 GitHub（自动重试）
 echo  ============================================
 echo.
 
 where git >nul 2>&1
 if errorlevel 1 (
-    echo  [错误] 没有找到 git，请先安装 Git for Windows
+    echo  [错误] 没有找到 git
     pause
     exit /b 1
 )
 
-echo  仓库: https://github.com/OrgMialow/Mialow2026.git
+rem SSH 走 443：github.com 的 HTTPS 在部分网络下会被重置
+set "GIT_SSH_COMMAND=C:\Program Files\Git\usr\bin\ssh.exe -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
+
+echo  远程地址：
+git remote -v | findstr "(push)"
 echo.
 
-rem ── 可选：走代理（把端口改成你自己的） ──
-if "%USE_PROXY%"=="1" (
-    set "HTTP_PROXY=http://127.0.0.1:7890"
-    set "HTTPS_PROXY=http://127.0.0.1:7890"
-    echo  已启用代理 127.0.0.1:7890
-    echo.
-)
+set "TRY=0"
+:RETRY
+set /a TRY+=1
+echo  --- 第 !TRY! 次尝试 ---
 
-echo  正在推送 ...
 git push -u origin main
 if errorlevel 1 (
-    echo.
-    echo  [失败] 常见原因：
-    echo    1. GitHub 无法访问 —— 开代理后设置 USE_PROXY=1 再运行
-    echo    2. 没有登录 —— 先执行：git config --global credential.helper manager
-    echo    3. 仓库地址不对或没有权限
-    echo.
-    pause
-    exit /b 1
+    if !TRY! GEQ 5 (
+        echo.
+        echo  [失败] 已重试 5 次
+        echo    1. 检查网络
+        echo    2. 确认 SSH 公钥已加到 GitHub
+        echo    3. 手动执行：ssh -T git@github.com
+        echo.
+        pause
+        exit /b 1
+    )
+    echo  [!TRY! 次失败，2 秒后重试...]
+    timeout /t 2 >nul
+    goto RETRY
 )
 
 echo.
 echo  ============================================
-echo    推送完成
+echo    推送成功
 echo  ============================================
 echo.
 pause
