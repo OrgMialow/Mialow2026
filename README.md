@@ -172,7 +172,7 @@ windres launcher.rc -O coff -o launcher_res.o
 
 # 2. 编译主程序
 g++ -std=c++20 -O2 -static -s -municode -mwindows \
-    mialow_launcher.cpp launcher_res.o \
+    Mialow_Source code.cpp launcher_res.o \
     -o Mialow_Launcher.exe \
     -DUNICODE -D_UNICODE \
     -lgdiplus -lole32 -luser32 -lgdi32 -luuid -lshell32 -ladvapi32
@@ -187,7 +187,7 @@ g++ -std=c++20 -O2 -static -s -municode -mwindows \
 ```text
 Mialow2026/
 │
-├─ mialow_launcher.cpp        ← 主源码（单文件）
+├─ Mialow_Source code.cpp        ← 主源码（单文件）
 ├─ launcher.admin.manifest    ← UAC 清单
 ├─ launcher.rc                ← 资源脚本
 ├─ 一键编译-启动器.cmd         ← 编译脚本
@@ -368,7 +368,7 @@ void RunAction(HWND hwnd) {
 windres launcher.rc -O coff -o launcher_res.o
 
 g++ -std=c++20 -O2 -static -s -municode -mwindows \
-    mialow_launcher.cpp launcher_res.o \
+    Mialow_Source code.cpp launcher_res.o \
     -o Mialow_Launcher.exe \
     -DUNICODE -D_UNICODE \
     -lgdiplus -lole32 -luser32 -lgdi32 -luuid -lshell32 -ladvapi32

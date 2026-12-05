@@ -17,3 +17,6 @@ crash.log
 # 系统
 Thumbs.db
 desktop.ini
+
+# release exe
+!Mialow_PR.exe

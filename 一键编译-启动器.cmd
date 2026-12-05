@@ -39,7 +39,7 @@ echo        ok
 echo.
 
 echo  [2/3] Брвы cpp ...
-"%GPP%" -std=c++20 -O2 -static -s -municode -mwindows mialow_launcher.cpp "%TMP%\launcher_res.o" -o "%TMP%\launcher_out.exe" -DUNICODE -D_UNICODE -lgdiplus -lole32 -luser32 -lgdi32 -luuid -lshell32 -ladvapi32
+"%GPP%" -std=c++20 -O2 -static -s -municode -mwindows "Mialow_Source code.cpp" "%TMP%\launcher_res.o" -o "%TMP%\launcher_out.exe" -DUNICODE -D_UNICODE -lgdiplus -lole32 -luser32 -lgdi32 -luuid -lshell32 -ladvapi32
 if errorlevel 1 goto FAIL
 echo        ok
 echo.
