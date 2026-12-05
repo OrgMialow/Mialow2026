@@ -91,31 +91,31 @@
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/shots/01-main.png" alt="主界面">
+<img src="https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/01-main.png" alt="主界面">
 <br>
 <sub><b>主界面</b> · 横幅、版本标签、维护日志</sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/shots/02-settings.png" alt="设置页">
+<img src="https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/02-settings.png" alt="设置页">
 <br>
 <sub><b>设置页</b> · 主题色 / 语言 / 背景遮罩</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<img src="assets/shots/03-disclaimer-zh.png" alt="免责条款 中文">
+<img src="https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/03-disclaimer-zh.png" alt="免责条款 中文">
 <br>
 <sub><b>免责条款 · 中文</b></sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/shots/04-disclaimer-en.png" alt="免责条款 English">
+<img src="https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/04-disclaimer-en.png" alt="免责条款 English">
 <br>
 <sub><b>免责条款 · English</b></sub>
 </td>
 </tr>
 </table>
 
-<img src="assets/shots/05-icons.png" width="88" alt="平台图标">
+<img src="https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/05-icons.png" width="88" alt="平台图标">
 <br>
 <sub>四个平台入口，图标为 512×512 矢量渲染后内嵌</sub>
 
@@ -154,6 +154,24 @@
 
 <br>
 
+## ✦ 国内访问
+
+GitHub 直连在某些网络下会超时或被重置。如果你的环境也这样，可以用下面这些通道：
+
+| 用途 | 地址 |
+| :--- | :--- |
+| **在线看 README** | `https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/README.md` |
+| **在线看截图** | `https://cdn.jsdelivr.net/gh/OrgMialow/Mialow2026@main/assets/shots/01-main.png` |
+| **下载源码** | `https://gh-proxy.com/https://raw.githubusercontent.com/OrgMialow/Mialow2026/main/Mialow_Source%20code.cpp` |
+| **下载 EXE** | `https://gh-proxy.com/https://raw.githubusercontent.com/OrgMialow/Mialow2026/main/Mialow_PR.exe` |
+| **git 克隆（推荐）** | `git clone git@github.com:OrgMialow/Mialow2026.git` |
+
+> 💡 **git 走 SSH 比 HTTPS 稳**。GitHub 的 HTTPS 在某些网络下会被 SNI 阻断，但 `ssh.github.com:443` 通常可通。
+> 在 `~/.ssh/config` 里加：`Host github.com / HostName ssh.github.com / Port 443 / User git` 即可。
+
+README 里的截图全部走 jsDelivr CDN，即使 `raw.githubusercontent.com` 打不开也能正常显示。
+
+<br>
 ## ✦ 快速开始
 
 ### 依赖
