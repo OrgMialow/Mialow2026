@@ -1,8 +1,0 @@
-1 ICON "assets/icon_anime.ico"
-1 24 "launcher.admin.manifest"
-2100 RCDATA "assets/promo.png"
-2102 RCDATA "assets/bg.png"
-2110 RCDATA "assets/icons/bilibili_512.png"
-2111 RCDATA "assets/icons/kuaishou_512.png"
-2112 RCDATA "assets/icons/douyin_512.png"
-2113 RCDATA "assets/icons/github_512.png"
